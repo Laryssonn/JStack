@@ -1,0 +1,6 @@
+Módulos: são conjuntos de código.
+
+3 Tipos de módulos:
+-> Dentro do node TODOS OS ARQUIVOS JAVASCRIPT SÃO MÓDULOS;
+-> Nativos;
+-> nmp (Node Package Manager);
