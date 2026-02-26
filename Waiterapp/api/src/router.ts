@@ -8,6 +8,11 @@ import { createCategory } from './useCases/categories/createCategory.js';
 
 import { listProducts } from './useCases/products/listProducts.js';
 import { createProduct } from './useCases/products/createProduct.js';
+import { listProductsByCategory } from './useCases/categories/listProductsByCategory.js';
+import { listOrders } from './useCases/orders/listOrders.js';
+import { createOrder } from './useCases/orders/createOrder.js';
+import { changeOrderStatus } from './useCases/orders/changeOrderStatus.js';
+import { cancelOrder } from './useCases/orders/cancelOrder.js';
 
 const router = Router();
 
@@ -38,28 +43,18 @@ router.get('/products', listProducts);
 router.post('/products', upload.single('image'), createProduct);
 
 // Get products by category
-router.get('/categories/:categoryId/products', (req, res) => {
-  res.send('OK');
-});
+router.get('/categories/:categoryId/products', listProductsByCategory);
 
 // List orders
-router.get('/orders', (req, res) => {
-  res.send('OK');
-});
+router.get('/orders', listOrders);
 
 // Create order
-router.post('/orders', (req, res) => {
-  res.send('OK');
-});
+router.post('/orders', createOrder);
 
 // Change order status
-router.patch('/orders/:orderId', (req, res) => {
-  res.send('OK');
-});
+router.patch('/orders/:orderId', changeOrderStatus);
 
 // Delete/Cancel order
-router.delete('/orders/:orderId', (req, res) => {
-  res.send('OK');
-});
+router.delete('/orders/:orderId', cancelOrder);
 
 export default router;

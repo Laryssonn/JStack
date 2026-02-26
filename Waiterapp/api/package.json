@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "dev": "nodemon"
+    "dev": "nodemon",
+    "start": "node dist"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

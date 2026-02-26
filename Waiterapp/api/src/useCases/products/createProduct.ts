@@ -13,11 +13,11 @@ export async function createProduct(req: Request, res: Response) {
       description,
       price: Number(price),
       category,
-      ingredients: JSON.parse(ingredients),
+      ingredients: ingredients ? JSON.parse(ingredients) : [],
       imagePath: imagePath || ''
     });
 
-    res.json(product).status(201);
+   return res.json(product).status(201);
   } catch (error) {
     console.error('Erro ao criar produto', error);
     res.sendStatus(500);
