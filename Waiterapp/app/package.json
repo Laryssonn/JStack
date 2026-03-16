@@ -10,13 +10,23 @@
   },
   "dependencies": {
     "expo": "~54.0.0",
+    "expo-font": "~14.0.11",
     "expo-status-bar": "~3.0.9",
     "react": "19.2.0",
-    "react-native": "0.83.2"
+    "react-native": "0.83.2",
+    "react-native-svg": "15.12.1",
+    "styled-components": "^6.3.11"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/react": "~19.2.2",
-    "typescript": "~5.9.2"
+    "@types/styled-components": "^5.1.36",
+    "@types/styled-components-react-native": "^5.2.5",
+    "eslint": "^10.0.3",
+    "eslint-plugin-react": "^7.37.5",
+    "jiti": "^2.6.1",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.57.0"
   },
   "private": true
 }
