@@ -1,11 +1,13 @@
+import { Button } from "../components/Button";
 import { Categories } from "../components/Categories";
 import { Header } from "../components/Header";
 import { Menu } from "../components/Menu";
-import { CategoriesContainer, Container, Footer, MenuContainer } from "./styles";
+import { CategoriesContainer, Container, Footer, FooterContainer, MenuContainer } from "./styles";
 
 export function Main() {
   return (
     <Container>
+
       <Header />
 
       <CategoriesContainer>
@@ -16,7 +18,14 @@ export function Main() {
         <Menu />
       </MenuContainer>
 
-      <Footer />
+      <Footer>
+        <FooterContainer>
+          <Button onPress={() => { alert('Novo pedido') }}>
+            Novo Pedido
+          </Button>
+        </FooterContainer>
+      </Footer>
+
     </Container>
   );
 }
