@@ -19,7 +19,7 @@ export function Categories() {
     <FlatList
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingLeft: 24 }}
+      contentContainerStyle={{ paddingLeft: 8 }}
       data={categories}
       keyExtractor={category => category._id}
       renderItem={({ item: category }) => {
