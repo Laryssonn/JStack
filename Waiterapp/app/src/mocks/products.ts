@@ -25,6 +25,33 @@ export const products = [
         name: 'Brie',
         icon: '🧀',
         _id: '6372e040f52e37ef85fe2c62'
+      },
+      {
+        name: 'Pepino',
+        icon: '🥒',
+        _id: '6372e040fd52e37ef85fe2c62'
+      },
+      {
+        name: 'Cebola',
+        icon: '🧅',
+        _id: '6372e0q40f52e37ef85fe2c62'
+      },
+      {
+        name: 'Alho',
+        icon: '🧄',
+        _id: '6372e0q40fd52e37ef85fe2c62'
+      }, {
+        name: 'Chocolate',
+        icon: '🍫',
+        _id: '6372e0q40f5s2e37ef85fe2c62'
+      }, {
+        name: 'Morango',
+        icon: '🍓',
+        _id: '6372e0qq40f52e37ef85fe2c62'
+      }, {
+        name: 'Laranja',
+        icon: '🍊',
+        _id: '6372ee0q40f52e37ef85fe2c62'
       }
     ],
   },
