@@ -5,7 +5,7 @@ import { PlusCircle } from "../Icons/PlusCircle";
 import { Text } from "../Text";
 
 import { useState } from "react";
-import { Product } from "../../types/product";
+import { Product } from "../../types/Product";
 import { ProductModal } from "../ProductModal";
 import {
   AddToCartButton,
@@ -15,7 +15,11 @@ import {
   Separator
 } from './styles';
 
-export function Menu() {
+interface MenuProps {
+  onAddToCart: (product: Product) => void;
+}
+
+export function Menu({ onAddToCart }: MenuProps) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<null | Product>(null);
 
@@ -30,6 +34,7 @@ export function Menu() {
         visible={isModalVisible}
         onClose={() => setIsModalVisible(false)}
         product={selectedProduct}
+        onAddToCart={onAddToCart}
       />
 
       <FlatList
@@ -50,7 +55,7 @@ export function Menu() {
               <Text weight="400" style={{ marginVertical: 8 }}>{product.description}</Text>
               <Text size={14} weight="600">{formatCurrency(product.price)}</Text>
             </ProductDetails>
-            <AddToCartButton>
+            <AddToCartButton onPress={() => onAddToCart(product)}>
               <PlusCircle />
             </AddToCartButton>
           </ProductContainer>

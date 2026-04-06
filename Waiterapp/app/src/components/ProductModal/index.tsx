@@ -1,5 +1,5 @@
 import { FlatList, Modal } from "react-native";
-import { Product } from "../../types/product";
+import { Product } from "../../types/Product";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { Button } from "../Button";
 import { Close } from "../Icons/Close";
@@ -8,13 +8,19 @@ import { CloseButton, Footer, FooterConteiner, Header, Image, Ingredient, Ingred
 
 interface ProductModalProps {
   visible: boolean;
+  product: null | Product;
   onClose: () => void;
-  product: null | Product
+  onAddToCart: (product: Product) => void;
 }
 
-export function ProductModal({ visible, onClose, product }: ProductModalProps) {
+export function ProductModal({ visible, onClose, product, onAddToCart }: ProductModalProps) {
   if (!product) {
     return null;
+  }
+
+  function handleAddToCart() {
+    onAddToCart(product!);
+    onClose();
   }
 
   return (
@@ -63,7 +69,7 @@ export function ProductModal({ visible, onClose, product }: ProductModalProps) {
             <Text weight="600" size={20}>{formatCurrency(product.price)}</Text>
           </PriceConteiner>
 
-          <Button onPress={() => alert('adicionou ao pedido')}>
+          <Button onPress={handleAddToCart}>
             Adicionar ao pedido
           </Button>
         </FooterConteiner>
