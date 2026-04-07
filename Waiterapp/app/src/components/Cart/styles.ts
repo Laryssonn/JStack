@@ -12,7 +12,7 @@ export const ProductContainer = styled.View`
 `;
 
 export const Image = styled.Image`
-  width: 48;
+  width: 48px;
   height: 40px;
   border-radius: 6px;
 `;

@@ -19,7 +19,7 @@ export function Main() {
     setSelectedTable(table);
   }
 
-  function handleCancelOrder() {
+  function handleResetOrder() {
     setSelectedTable('');
     setCartItems([]);
   }
@@ -75,7 +75,7 @@ export function Main() {
       />
       <Container>
 
-        <Header selectedTable={selectedTable} onCancelOrder={handleCancelOrder} />
+        <Header selectedTable={selectedTable} onCancelOrder={handleResetOrder} />
 
         <CategoriesContainer>
           <Categories />
@@ -97,6 +97,7 @@ export function Main() {
                 cartItems={cartItems}
                 onAdd={handleAddToCart}
                 onDecrement={handleDecrementCartItem}
+                onConfirmOrder={handleResetOrder}
               />
             }
           </FooterContainer>
