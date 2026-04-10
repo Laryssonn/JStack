@@ -1,19 +1,24 @@
 import { useState } from "react";
+import { ActivityIndicator } from "react-native";
 import { Button } from "../components/Button";
 import { Cart } from "../components/Cart";
 import { Categories } from "../components/Categories";
 import { Header } from "../components/Header";
+import { Empty } from "../components/Icons/Empty";
 import { Menu } from "../components/Menu";
 import { TableModal } from "../components/TableModal";
+import { Text } from "../components/Text";
+import { products as mockProducts } from '../mocks/products';
 import { CartItem } from "../types/CartItem";
 import { Product } from "../types/Product";
-import { CategoriesContainer, Container, Footer, FooterContainer, MenuContainer } from "./styles";
+import { CategoriesContainer, CenteredContainer, Container, Footer, FooterContainer, MenuContainer } from "./styles";
 
 export function Main() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedTable, setSelectedTable] = useState('');
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-
+  const [isLoanding] = useState(false);
+  const [products] = useState<Product[]>(mockProducts);
 
   function handleSaveTable(table: string) {
     setSelectedTable(table);
@@ -77,32 +82,49 @@ export function Main() {
 
         <Header selectedTable={selectedTable} onCancelOrder={handleResetOrder} />
 
-        <CategoriesContainer>
-          <Categories />
-        </CategoriesContainer>
+        {!isLoanding && (
+          <>
+            <CategoriesContainer>
+              <Categories />
+            </CategoriesContainer>
 
-        <MenuContainer>
-          <Menu onAddToCart={handleAddToCart} />
-        </MenuContainer>
+            {products.length === 0 ? (
+              <CenteredContainer>
+                <Empty />
+                <Text color="#666" style={{ marginTop: 24 }}>Nenhum produto foi encontrado!</Text>
+              </CenteredContainer>
+            ) : (
+              <MenuContainer>
+                <Menu products={products} onAddToCart={handleAddToCart} />
+              </MenuContainer>
+            )}
+          </>
+        )}
 
-        <Footer>
-          <FooterContainer>
-            {!selectedTable &&
-              <Button onPress={() => setIsModalVisible(true)}>
-                Novo Pedido
-              </Button>
-            }
-            {selectedTable &&
-              <Cart
-                cartItems={cartItems}
-                onAdd={handleAddToCart}
-                onDecrement={handleDecrementCartItem}
-                onConfirmOrder={handleResetOrder}
-              />
-            }
-          </FooterContainer>
-        </Footer>
+        {isLoanding && (
+          <CenteredContainer>
+            <ActivityIndicator color="#D73035" size="large" />
+          </CenteredContainer>
+        )}
       </Container>
+
+      <Footer>
+        <FooterContainer>
+          {!selectedTable &&
+            <Button onPress={() => setIsModalVisible(true)} disabled={isLoanding}>
+              Novo Pedido
+            </Button>
+          }
+          {selectedTable &&
+            <Cart
+              cartItems={cartItems}
+              onAdd={handleAddToCart}
+              onDecrement={handleDecrementCartItem}
+              onConfirmOrder={handleResetOrder}
+            />
+          }
+        </FooterContainer>
+      </Footer>
     </>
   );
 }

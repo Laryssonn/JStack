@@ -20,8 +20,10 @@ interface CartProps {
 export function Cart({ cartItems, onAdd, onDecrement, onConfirmOrder }: CartProps) {
   const total = cartItems.reduce((acc, cartItem) => (acc + cartItem.quantity * cartItem.product.price), 0);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   function handleConfirmOrder() {
+    setIsLoading(true);
     setIsModalVisible(true);
   }
 
@@ -90,6 +92,7 @@ export function Cart({ cartItems, onAdd, onDecrement, onConfirmOrder }: CartProp
         <Button
           disabled={cartItems.length === 0}
           onPress={handleConfirmOrder}
+          loading={isLoading}
         >
           Confirmar Pedido
         </Button>
