@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator } from "react-native";
 import { Button } from "../components/Button";
 import { Cart } from "../components/Cart";
@@ -8,17 +8,21 @@ import { Empty } from "../components/Icons/Empty";
 import { Menu } from "../components/Menu";
 import { TableModal } from "../components/TableModal";
 import { Text } from "../components/Text";
-import { products as mockProducts } from '../mocks/products';
 import { CartItem } from "../types/CartItem";
+import { Category } from "../types/Category";
 import { Product } from "../types/Product";
+import { api } from "../utils/api";
 import { CategoriesContainer, CenteredContainer, Container, Footer, FooterContainer, MenuContainer } from "./styles";
 
 export function Main() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedTable, setSelectedTable] = useState('');
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [isLoanding] = useState(false);
-  const [products] = useState<Product[]>(mockProducts);
+  const [isLoanding, setIsLoading] = useState(true);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+
+
 
   function handleSaveTable(table: string) {
     setSelectedTable(table);
@@ -28,6 +32,17 @@ export function Main() {
     setSelectedTable('');
     setCartItems([]);
   }
+
+  useEffect(() => {
+    Promise.all([
+      api.get('/categories'),
+      api.get('/products')
+    ]).then(([categoriesResponse, productsResponse]) => {
+      setCategories(categoriesResponse.data);
+      setProducts(productsResponse.data);
+      setIsLoading(false);
+    });
+  }, []);
 
   function handleAddToCart(product: Product) {
     if (!selectedTable) {
@@ -85,7 +100,7 @@ export function Main() {
         {!isLoanding && (
           <>
             <CategoriesContainer>
-              <Categories />
+              <Categories categories={categories} />
             </CategoriesContainer>
 
             {products.length === 0 ? (
