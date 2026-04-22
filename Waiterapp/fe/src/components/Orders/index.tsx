@@ -22,11 +22,15 @@ export function Orders() {
   const inProduction = orders.filter((order) => order.status === 'IN_PRODUCTION');
   const done = orders.filter((order) => order.status === 'DONE');
 
+  function handleCancelOrder(cancelOrderID: string) {
+    setOrders(prevstate => prevstate.filter((order) => order._id !== cancelOrderID));
+  }
+
   return (
     <Container>
-      <OrdersBoard title="Fila de espera" icon="🕒" orders={waiting} />
-      <OrdersBoard title="Em preparação" icon="👩‍🍳" orders={inProduction} />
-      <OrdersBoard title="Pronto!" icon="✅" orders={done} />
+      <OrdersBoard onCancel={handleCancelOrder} title="Fila de espera" icon="🕒" orders={waiting} />
+      <OrdersBoard onCancel={handleCancelOrder} title="Em preparação" icon="👩‍🍳" orders={inProduction} />
+      <OrdersBoard onCancel={handleCancelOrder} title="Pronto!" icon="✅" orders={done} />
     </Container>
   );
 }

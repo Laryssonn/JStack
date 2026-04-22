@@ -8,9 +8,10 @@ interface OrdersBoardProps {
   title: string;
   icon: string;
   orders: Order[];
+  onCancel: (orderID: string) => void;
 }
 
-export function OrdersBoard({ title, icon, orders }: OrdersBoardProps) {
+export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -30,9 +31,9 @@ export function OrdersBoard({ title, icon, orders }: OrdersBoardProps) {
 
     await new Promise(resolve => setTimeout(resolve, 1000));
     await api.delete(`/orders/${selectedOrder?._id}`);
-
     setIsLoading(false);
     setIsModalVisible(false);
+    onCancel(selectedOrder!._id);
   }
 
   return (
