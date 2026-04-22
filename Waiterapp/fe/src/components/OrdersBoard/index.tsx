@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import type { Order } from '../../types/Order';
 import { api } from '../../utils/api';
 import { OrderModal } from '../OrderModal';
@@ -31,6 +32,8 @@ export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps)
 
     await new Promise(resolve => setTimeout(resolve, 1000));
     await api.delete(`/orders/${selectedOrder?._id}`);
+
+    toast.success(`O pedido da mesa ${selectedOrder?.table} foi cancelado com sucesso!`);
     setIsLoading(false);
     setIsModalVisible(false);
     onCancel(selectedOrder!._id);
