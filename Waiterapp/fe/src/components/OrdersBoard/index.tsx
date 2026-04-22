@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Order } from '../../types/Order';
+import { api } from '../../utils/api';
 import { OrderModal } from '../OrderModal';
 import { Board, OrdersContainer } from './styles';
 
@@ -12,6 +13,7 @@ interface OrdersBoardProps {
 export function OrdersBoard({ title, icon, orders }: OrdersBoardProps) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   function handleOpenModal(order: Order) {
     setSelectedOrder(order);
@@ -23,12 +25,24 @@ export function OrdersBoard({ title, icon, orders }: OrdersBoardProps) {
     setIsModalVisible(false);
   };
 
+  async function handleCancelOrder() {
+    setIsLoading(true);
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    await api.delete(`/orders/${selectedOrder?._id}`);
+
+    setIsLoading(false);
+    setIsModalVisible(false);
+  }
+
   return (
     <Board>
       <OrderModal
         visible={isModalVisible}
         onClose={handleCloseModal}
         order={selectedOrder}
+        onCancel={handleCancelOrder}
+        isLoading={isLoading}
       />
 
       <header>

@@ -21,6 +21,7 @@ export function Main() {
   const [isLoanding, setIsLoading] = useState(true);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [isLoandingProducts, setIsLoadingProducts] = useState(false);
 
 
 
@@ -43,6 +44,17 @@ export function Main() {
       setIsLoading(false);
     });
   }, []);
+
+  async function handleSelectCategory(categoryId: string) {
+    const route = categoryId ? `/categories/${categoryId}/products` : '/products';
+
+    setIsLoadingProducts(true);
+
+    const { data } = await api.get(route);
+
+    setProducts(data);
+    setIsLoadingProducts(false);
+  }
 
   function handleAddToCart(product: Product) {
     if (!selectedTable) {
@@ -100,18 +112,28 @@ export function Main() {
         {!isLoanding && (
           <>
             <CategoriesContainer>
-              <Categories categories={categories} />
+              <Categories
+                onSelectCategory={handleSelectCategory}
+                categories={categories}
+              />
             </CategoriesContainer>
-
-            {products.length === 0 ? (
+            {isLoandingProducts ? (
               <CenteredContainer>
-                <Empty />
-                <Text color="#666" style={{ marginTop: 24 }}>Nenhum produto foi encontrado!</Text>
+                <ActivityIndicator color="#D73035" size="large" />
               </CenteredContainer>
             ) : (
-              <MenuContainer>
-                <Menu products={products} onAddToCart={handleAddToCart} />
-              </MenuContainer>
+              <>
+                {products.length === 0 ? (
+                  <CenteredContainer>
+                    <Empty />
+                    <Text color="#666" style={{ marginTop: 24 }}>Nenhum produto foi encontrado!</Text>
+                  </CenteredContainer>
+                ) : (
+                  <MenuContainer>
+                    <Menu products={products} onAddToCart={handleAddToCart} />
+                  </MenuContainer>
+                )}
+              </>
             )}
           </>
         )}
@@ -136,6 +158,7 @@ export function Main() {
               onAdd={handleAddToCart}
               onDecrement={handleDecrementCartItem}
               onConfirmOrder={handleResetOrder}
+              selectedTable={selectedTable}
             />
           }
         </FooterContainer>
