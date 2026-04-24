@@ -9,10 +9,11 @@ interface OrdersBoardProps {
   title: string;
   icon: string;
   orders: Order[];
-  onCancel: (orderID: string) => void;
+  onCancelOrder: (orderID: string) => void;
+  onChangeOrderStatus: (orderID: string, status: Order['status']) => void;
 }
 
-export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps) {
+export function OrdersBoard({ title, icon, orders, onCancelOrder, onChangeOrderStatus }: OrdersBoardProps) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -27,6 +28,18 @@ export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps)
     setIsModalVisible(false);
   };
 
+  async function handleChangeOrderStatus() {
+    setIsLoading(true);
+
+    const status = selectedOrder?.status === 'WAITING' ? 'IN_PRODUCTION' : 'DONE';
+
+    await api.patch(`/orders/${selectedOrder?._id}`, { status });
+
+    toast.success(`O pedido da mesa ${selectedOrder?.table} teve o status alterado com sucesso!`);
+    onChangeOrderStatus(selectedOrder!._id, status);
+    setIsModalVisible(false);
+  }
+
   async function handleCancelOrder() {
     setIsLoading(true);
 
@@ -36,7 +49,7 @@ export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps)
     toast.success(`O pedido da mesa ${selectedOrder?.table} foi cancelado com sucesso!`);
     setIsLoading(false);
     setIsModalVisible(false);
-    onCancel(selectedOrder!._id);
+    onCancelOrder(selectedOrder!._id);
   }
 
   return (
@@ -46,6 +59,7 @@ export function OrdersBoard({ title, icon, orders, onCancel }: OrdersBoardProps)
         onClose={handleCloseModal}
         order={selectedOrder}
         onCancel={handleCancelOrder}
+        onChangeStatus={handleChangeOrderStatus}
         isLoading={isLoading}
       />
 

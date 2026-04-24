@@ -26,11 +26,36 @@ export function Orders() {
     setOrders(prevstate => prevstate.filter((order) => order._id !== cancelOrderID));
   }
 
+  function handleOrderStatusChange(orderID: string, status: Order['status']) {
+    setOrders((prevState) => prevState.map((order) => (
+      order._id === orderID ? { ...order, status } : order
+    )));
+  }
+
   return (
     <Container>
-      <OrdersBoard onCancel={handleCancelOrder} title="Fila de espera" icon="🕒" orders={waiting} />
-      <OrdersBoard onCancel={handleCancelOrder} title="Em preparação" icon="👩‍🍳" orders={inProduction} />
-      <OrdersBoard onCancel={handleCancelOrder} title="Pronto!" icon="✅" orders={done} />
+      <OrdersBoard
+        onCancelOrder={handleCancelOrder}
+        onChangeOrderStatus={handleOrderStatusChange}
+        title="Fila de espera"
+        icon="🕒"
+        orders={waiting}
+      />
+
+      <OrdersBoard
+        onCancelOrder={handleCancelOrder}
+        onChangeOrderStatus={handleOrderStatusChange}
+        title="Em preparação"
+        icon="👩‍🍳"
+        orders={inProduction}
+      />
+
+      <OrdersBoard
+        onCancelOrder={handleCancelOrder}
+        onChangeOrderStatus={handleOrderStatusChange}
+        title="Pronto!" icon="✅"
+        orders={done}
+      />
     </Container>
   );
 }

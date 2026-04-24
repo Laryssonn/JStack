@@ -8,10 +8,11 @@ interface OrderModalProps {
   order: Order | null;
   onClose: () => void;
   onCancel: () => Promise<void>;
+  onChangeStatus: () => Promise<void>;
   isLoading: boolean;
 };
 
-export function OrderModal({ visible, onClose, order, onCancel, isLoading }: OrderModalProps) {
+export function OrderModal({ visible, onClose, order, onCancel, isLoading, onChangeStatus }: OrderModalProps) {
   if (!visible || !order) {
     return null;
   }
@@ -65,10 +66,14 @@ export function OrderModal({ visible, onClose, order, onCancel, isLoading }: Ord
         </OrderDetails>
 
         <Actions>
-          <button disabled={isLoading} className="primary" type="button">
-            <span>👩‍🍳👨‍🍳</span>
-            <strong>Iniciar Produção</strong>
-          </button>
+          {order.status !== 'DONE' && (
+            <button disabled={isLoading} className="primary" type="button" onClick={onChangeStatus}>
+              <span>
+                {order.status === 'WAITING' ? '👨‍🍳' : '✅'}
+              </span>
+              <strong>{order.status === 'WAITING' ? 'Iniciar Produção' : 'Finalizar Pedido'}</strong>
+            </button>
+          )}
 
           <button disabled={isLoading} className="secundary" type="button" onClick={onCancel}>
             Cancelar Pedido
