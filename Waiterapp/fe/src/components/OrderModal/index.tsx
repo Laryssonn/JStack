@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import closeIcon from '../../assets/images/close-icon.svg';
 import type { Order } from '../../types/Order';
 import { formatCurrency } from '../../utils/formatCurrency';
@@ -16,6 +17,19 @@ export function OrderModal({ visible, onClose, order, onCancel, isLoading, onCha
   if (!visible || !order) {
     return null;
   }
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    }
+  }, [onClose]);
 
   return (
     <Overlay>
