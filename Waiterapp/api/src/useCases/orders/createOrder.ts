@@ -11,7 +11,7 @@ export async function createOrder(req: Request, res: Response) {
     }
     const order = await Order.create({ table, products });
     const orderDetails = await order.populate('products.product');
-    console.log('emit')
+
     io.emit('orders@new', orderDetails);
 
     return res.json(order).status(201);
