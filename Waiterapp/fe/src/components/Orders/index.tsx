@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
+import socketIO from 'socket.io-client';
 import type { Order } from '../../types/Order';
 import { api } from '../../utils/api';
 import { OrdersBoard } from '../OrdersBoard';
 import { Container } from './styles';
-
-type Orders = {
-  orders: Order[];
-}
 
 export function Orders() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -16,6 +13,14 @@ export function Orders() {
       .then(({ data }) => {
         setOrders(data);
       });
+  }, []);
+
+  useEffect(() => {
+    const socket = socketIO(api.getUri(), {
+      transports: ['websocket'],
+    });
+
+    socket.on('orders@new', (order: Order) => setOrders(prevState => prevState.concat(order)));
   }, []);
 
   const waiting = orders.filter((order) => order.status === 'WAITING');
